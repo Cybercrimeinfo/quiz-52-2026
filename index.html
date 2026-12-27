@@ -1,0 +1,248 @@
+<!doctype html>
+<!-- v1.0.0 | 27 dec 2026 -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cybercrimeinfo Quiz - Week 52-2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;600;700&display=swap');
+:root{--bg:#0a0e17;--surface:#111827;--hover:#1a2234;--border:#1e293b;--accent:#f59e0b;--good:#10b981;--bad:#ef4444;--text:#e2e8f0;--dim:#94a3b8;--muted:#64748b}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--text);font-family:Outfit,sans-serif;line-height:1.6;min-height:100vh}.container{margin:auto;max-width:800px;padding:2rem 1.5rem}header{text-align:center;border-bottom:1px solid var(--border);margin-bottom:2rem;padding-bottom:2rem}.badge{display:inline-block;background:#f59e0b18;border:1px solid #f59e0b55;border-radius:99px;color:var(--accent);font:700 .75rem 'JetBrains Mono';letter-spacing:.05em;margin-bottom:1rem;padding:.35rem 1rem;text-transform:uppercase}h1{color:var(--accent);font-size:2rem}header p{color:var(--dim);margin-top:.45rem}.progress{background:var(--border);border-radius:3px;height:5px;margin-bottom:1.25rem;overflow:hidden}.progress span{background:var(--accent);display:block;height:100%;transition:width .3s;width:0}.score{text-align:center;color:var(--muted);font:.85rem 'JetBrains Mono';margin-bottom:1.5rem}.score b{color:var(--accent)}.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:1.25rem;padding:1.7rem}.card.good{border-color:var(--good)}.card.bad{border-color:var(--bad)}.number{color:var(--muted);font:.7rem 'JetBrains Mono';letter-spacing:.1em;text-transform:uppercase}.question{font-size:1.08rem;font-weight:600;margin:.65rem 0 1.2rem}.options{display:grid;gap:.6rem}.option{width:100%;text-align:left;font:inherit;align-items:center;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);cursor:pointer;display:flex;gap:.8rem;padding:.8rem 1rem}.option:hover:not(.disabled){background:var(--hover);border-color:var(--accent)}.letter{flex-shrink:0;align-items:center;border:1px solid var(--border);border-radius:4px;color:var(--text);display:flex;font:700 .75rem 'JetBrains Mono';height:24px;justify-content:center;width:24px}.option:focus-visible,.restart:focus-visible{outline:3px solid #7dd3fc;outline-offset:3px}.option.disabled{cursor:default;opacity:.62}.option.correct,.option.wrong{opacity:1}.option.correct{background:#10b98116;border-color:var(--good)}.option.correct .letter{background:var(--good);color:var(--bg)}.option.wrong{background:#ef444416;border-color:var(--bad)}.option.wrong .letter{background:var(--bad);color:var(--bg)}.feedback{border-radius:8px;display:none;font-size:.9rem;margin-top:1rem;padding:.8rem 1rem}.feedback.show{display:block}.feedback.good{background:#10b98116;color:var(--good)}.feedback.bad{background:#ef444416;color:var(--bad)}.results{background:var(--surface);border:1px solid var(--accent);border-radius:12px;display:none;padding:2.5rem 2rem;text-align:center}.results.show{display:block}.final{color:var(--accent);font:700 3rem 'JetBrains Mono';margin:1rem}.restart{background:var(--accent);border:0;border-radius:8px;color:var(--bg);cursor:pointer;font:600 1rem Outfit;padding:.8rem 1.8rem;margin-top:1.25rem}footer{border-top:1px solid var(--border);color:var(--muted);font-size:.8rem;margin-top:2rem;padding:2rem 0;text-align:center}footer a{color:var(--accent)}@media(max-width:600px){.container{padding:1rem}.card{padding:1.2rem}h1{font-size:1.55rem}}
+</style>
+</head>
+<body><main class="container">
+<header><div class="badge">Week 52 &bull; 2026</div><h1>Cybercrime Quiz</h1><p>Weekoverzicht van 19 december tot en met 25 december 2026</p><p>Een voetbalapp die je buitensluit, een valse mail namens DigiD vlak voor de jaarwisseling en een rechter die Meta een verbod oplegt. Ook in de kerstweek stond het cybernieuws niet stil. Wat heb jij ervan onthouden? Kies bij twintig vragen je antwoord en lees meteen hoe het zit.</p></header>
+<div class="progress" role="progressbar" aria-label="Beantwoorde vragen" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><span id="progress"></span></div><div class="score">Score: <b id="score">0</b> / <b id="answered">0</b></div><section id="quiz"></section>
+<section class="results" id="results"><h2>Quiz voltooid!</h2><div class="final" id="final"></div><p id="message"></p><button class="restart" onclick="restartQuiz()">Opnieuw spelen</button></section>
+</main><footer>Cybercrimeinfo Quiz WK52-2026 &bull; <a href="https://www.ccinfo.nl">ccinfo.nl</a> &bull; 27 december 2026</footer>
+<script>
+const questions=[
+  {
+    "q": "Na een cyberincident bij Sportlink werkt de app Voetbal.nl weer. Wat moet je doen voordat je weer kunt inloggen?",
+    "options": [
+      "Je telefoon opnieuw instellen",
+      "Een nieuw wachtwoord aanvragen",
+      "Een nieuw account aanmaken",
+      "Je club om een code vragen"
+    ],
+    "correct": 1,
+    "explanation": "Sportlink heeft uit veiligheidsoverwegingen alle bestaande wachtwoorden van zijn apps ongeldig gemaakt. Dat geldt ook voor onder meer HandbalNL en de KNKV app. Kies in de app voor Wachtwoord vergeten, vul je mailadres in en stel via de link in de mail een nieuw wachtwoord in. Kijk ook bij de ongewenste post als de mail niet komt."
+  },
+  {
+    "q": "Namen en mailadressen van zo'n 935.000 Belgische klanten van IKEA zijn gestolen. Bij wat voor bedrijf gebeurde dat?",
+    "options": [
+      "Een bezorger van pakketten",
+      "Een maker van reclamefolders",
+      "Een verhuurder van busjes",
+      "Een dienst voor beoordelingen"
+    ],
+    "correct": 3,
+    "explanation": "Het gaat om Yotpo, dat de productbeoordelingen op de website van IKEA verzorgt. Getroffen zijn klanten van IKEA Family die vóór 31 augustus 2024 werden gevraagd een beoordeling achter te laten. Bankkaartgegevens zitten er volgens IKEA niet bij. Wees extra alert op phishing en geef nooit wachtwoorden of betaalgegevens door op een ongevraagd verzoek."
+  },
+  {
+    "q": "Je krijgt een betaalverzoek uit naam van je verhuurder. Het bedrag en de datum kloppen precies. Wat zegt dat?",
+    "options": [
+      "Dat het nog steeds nep kan zijn",
+      "Dat de afzender echt is",
+      "Dat je meteen moet betalen",
+      "Dat de link veilig is"
+    ],
+    "correct": 0,
+    "explanation": "Verhuurder Veenvesters waarschuwt hiervoor. Van 96 huurders zijn mogelijk betaalgegevens bekeken door een datalek bij een bedrijf dat online betalingen regelt. Daarmee kan iemand een overtuigend vals verzoek maken. Klik niet op links in onverwachte betaalverzoeken en zoek het telefoonnummer van je verhuurder zelf op. Heb je toch betaald en was het vals, doe dan aangifte."
+  },
+  {
+    "q": "Bij Bpost zijn identiteitskaartgegevens gestolen van 292.000 mensen die de dienst Sign4Me gebruikten. Waarvoor gebruikten zij die dienst?",
+    "options": [
+      "Een verhuizing doorgeven",
+      "Pakjes gratis terugsturen",
+      "Aangetekende brieven ontvangen",
+      "Postzegels online bestellen"
+    ],
+    "correct": 2,
+    "explanation": "De gegevens van klanten die zich via Sign4Me met Itsme aanmeldden, zijn volgens Bpost niet getroffen. Uit een andere database zijn ook 100.000 professionele contactgegevens gestolen. Bpost neemt rechtstreeks contact op met de betrokkenen en raadt hun aan waakzaam te blijven voor gerichte pogingen tot fraude, vooral bij onverwachte verzoeken."
+  },
+  {
+    "q": "Door een lek in iOS kon een website iets over je achterhalen, ook als Private Relay van Apple aanstond. Wat was dat?",
+    "options": [
+      "Je wachtwoorden",
+      "Je contacten",
+      "Je foto's",
+      "Je IP adres"
+    ],
+    "correct": 3,
+    "explanation": "Het lek zat in WebKit, de techniek achter de browser Safari, en heeft het nummer CVE-2026-145443. Apple verhielp het op 21 december met iOS 27.3.1 en iPadOS 27.3.1. Die update dicht ook een ander lek, dat volgens Apple mogelijk is misbruikt in een zeer geavanceerde aanval op specifiek gekozen personen. Werk je iPhone of iPad dus snel bij."
+  },
+  {
+    "q": "Adobe dichtte twee lekken in Photoshop. Wat moet een gebruiker doen voordat een aanvaller ze kan misbruiken?",
+    "options": [
+      "Een kwaadaardig bestand openen",
+      "Een extra filter installeren",
+      "Een bewerkte foto online delen",
+      "Inloggen op openbare wifi"
+    ],
+    "correct": 0,
+    "explanation": "Een aanvaller kan dan eigen code op de computer uitvoeren. De lekken zitten in Photoshop 2027 versie 28.0 en eerder en in Photoshop 2026 versie 27.11.1 en eerder, voor Windows en macOS. Het NCSC schat de mogelijke schade in als hoog. Adobe heeft updates uitgebracht, dus werk Photoshop bij en wees voorzichtig met bestanden van onbekenden."
+  },
+  {
+    "q": "Bij het W3C, de organisatie achter de standaarden van het web, is ingebroken. Via welke eigen dienst kwam de aanvaller binnen?",
+    "options": [
+      "De link checker",
+      "De HTML validator",
+      "De feed validator",
+      "De CSS validator"
+    ],
+    "correct": 1,
+    "explanation": "De HTML validator controleert of de code van een webpagina klopt. Het W3C sloot de toegang van de aanvaller af op 20 december, zette de dienst offline en legde uit voorzorg ook de andere controlediensten stil. Alle wachtwoorden van accounts bij het W3C zijn gereset. Heb je een account bij het W3C, stel dan een nieuw wachtwoord in."
+  },
+  {
+    "q": "Een onderzoeker ontdekte een lek in Gemini, de AI chatdienst van Google. Wat kon hij live binnenhalen van andere gebruikers?",
+    "options": [
+      "Hun volledige antwoorden",
+      "Hun opgeslagen foto's",
+      "De titels van hun chats",
+      "De wachtwoorden van Google"
+    ],
+    "correct": 2,
+    "explanation": "Onderzoeker Paul Koeck had er niet eens een account bij Google voor nodig. Volledige vragen en antwoorden stonden er volgens hem niet in. Hij schrijft dat hij geen titels van anderen heeft gelezen. Google heeft het lek gedicht en betaalde hem een beloning van 31.337 dollar."
+  },
+  {
+    "q": "Er gaat een valse mail rond uit naam van DigiD. Wat staat er volgens Opgelicht?! niet in een echte mail van DigiD?",
+    "options": [
+      "Een link om in te loggen",
+      "De naam van de afzender",
+      "Een onderwerp bovenaan",
+      "Uitleg over een wijziging"
+    ],
+    "correct": 0,
+    "explanation": "In de valse mail staat dat je vóór 31 december je gegevens moet controleren, omdat uitbetalingen van de overheid anders vertraging kunnen oplopen. De mail gebruikt het logo en de huisstijl van DigiD. Klik niet op de knop. Ga zelf naar de website van DigiD en log daar in bij Mijn DigiD als je je gegevens wilt controleren."
+  },
+  {
+    "q": "Een website wil controleren of je een mens bent. Bij welke opdracht moet je meteen stoppen?",
+    "options": [
+      "Plaatjes met fietsen aanklikken",
+      "Een vakje aanvinken",
+      "Een commando plakken in Windows",
+      "Vervormde letters overtypen"
+    ],
+    "correct": 2,
+    "explanation": "Deze truc heet ClickFix. De valse controle zet zelf een commando op je klembord en vraagt je het te plakken in het venster Uitvoeren. Wie dat doet, installeert ongemerkt een schadelijk programma. Netskope zag zulke campagnes in november bij 569 organisaties, tien keer zoveel als een jaar eerder. Plak nooit een commando dat een controlepagina je geeft."
+  },
+  {
+    "q": "Zes valse extensies voor Chrome richtten zich op spelers van het spel Rust. Wat stalen ze?",
+    "options": [
+      "Berichten uit Discord",
+      "Opgeslagen betaalkaarten",
+      "Opnamen van de microfoon",
+      "Sessiecookies van Steam"
+    ],
+    "correct": 3,
+    "explanation": "Met een sessiecookie weet een website dat je al bent ingelogd. De extensies stonden in de officiële winkel van Chrome. Daarna probeerde een valse accountcontrole spelers ook hun spullen uit het spel te laten weggeven. Controleer je extensies op chrome://extensions en verwijder de valse. Had je er een, meld dan andere apparaten af in Steam Guard en wijzig daarna je wachtwoord."
+  },
+  {
+    "q": "Spyware in een valse app voor vrachtvervoer kan telefoontjes stiekem doorschakelen. Met welke code controleer je of doorschakelen aanstaat?",
+    "options": [
+      "*#06#",
+      "*#21#",
+      "##21#",
+      "#31#"
+    ],
+    "correct": 1,
+    "explanation": "Bel je *#21#, dan zie je of doorschakelen aanstaat. Met ##21# zet je het uit. De spyware CorpMDM kan zo ook gesproken inlogcodes onderscheppen en het doorschakelen blijft werken als de app al is verwijderd. Cyble adviseert zulke apps alleen uit Google Play of de App Store te installeren en de naam van de uitgever te controleren."
+  },
+  {
+    "q": "Uit vrees dat hackers stroomuitval veroorzaken, geeft de EU geen geld meer aan projecten met bepaalde apparaten uit China. Welke?",
+    "options": [
+      "Laadpalen voor elektrische auto's",
+      "Slimme deurbellen",
+      "Pompen voor vijvers",
+      "Omvormers voor zonnepanelen"
+    ],
+    "correct": 3,
+    "explanation": "Een omvormer maakt van de stroom uit zonnepanelen stroom voor het net. Het gaat om geld uit de begroting van de EU, niet om een algemeen verbod. Europese landen en de NAVO willen hun energievoorziening beter beschermen tegen sabotage en cyberaanvallen. Nederland moderniseert daarvoor onder meer zijn detectiesystemen onder water."
+  },
+  {
+    "q": "Wie via Signal wilde tippen bij nieuwsmedium The Intercept, kwam volgens onderzoek maandenlang bij een indringer terecht. Wat hadden de aanvallers overgenomen?",
+    "options": [
+      "De website",
+      "De gebruikersnaam",
+      "Het mailadres",
+      "De telefoon van een redacteur"
+    ],
+    "correct": 1,
+    "explanation": "De aanvallers koppelden de gebruikersnaam van de tiplijn aan een eigen account, schrijft Hewa Network. Dat bureau ziet sterke aanwijzingen voor banden met de Chinese staat, maar noemt zekerheid over een dader zelden mogelijk. Zet in Signal de registratievergrendeling en de pincode aan en beveilig je mobiele abonnement met een pincode bij je provider."
+  },
+  {
+    "q": "Bij cryptobeurs Binance werd 6,3 miljard dollar gestolen. Waarmee benaderden de aanvallers een medewerker?",
+    "options": [
+      "Met een nepbedrijf",
+      "Met een valse boete",
+      "Met een gratis telefoon",
+      "Met een nagemaakte pas"
+    ],
+    "correct": 0,
+    "explanation": "Binance bevestigt dat het nepbedrijf CITA Lab is gebruikt. De ontwikkelaar moest voor een opdracht code ophalen van de website van CITA Lab, waarna zijn computer besmet raakte. De FBI noemt CITA Lab een dekmantel van de Noord-Koreaanse groep TraderTraitor. Noord-Korea ontkent betrokkenheid. Draai nooit code van een onbekende recruiter op je computer van thuis of het werk."
+  },
+  {
+    "q": "De beheerder van Archetyp Market, een drugsmarkt op het darkweb, kreeg in Duitsland negen jaar cel. In welk land stonden de servers?",
+    "options": [
+      "Spanje",
+      "Zweden",
+      "Nederland",
+      "Roemenië"
+    ],
+    "correct": 2,
+    "explanation": "De Nederlandse politie nam de servers in juni 2025 in beslag in een datacentrum en schakelde ze uit. Volgens Eurojust was dit bij de sluiting de grootste drugsmarkt op het darkweb ter wereld, met meer dan 600.000 klantaccounts. De rechtbank in Frankfurt beval ook de confiscatie van ongeveer 176 miljoen euro. Het vonnis is nog niet onherroepelijk."
+  },
+  {
+    "q": "De Verenigde Staten klaagden twee Fransen aan die volgens de aanklacht het forum BreachForums draaiende hielden. Bij welke hackersgroep horen zij vermoedelijk?",
+    "options": [
+      "LockBit",
+      "Lapsus$",
+      "Akira",
+      "ShinyHunters"
+    ],
+    "correct": 3,
+    "explanation": "Op dat criminele forum werden gestolen gegevens verhandeld. Het telde in maart 2025 meer dan 292.000 leden. De twee mannen zijn in 2025 in Frankrijk aangehouden en worden daar vervolgd. Een aanklacht is een beschuldiging, dus beiden gelden als onschuldig tot hun schuld in een rechtszaak is bewezen."
+  },
+  {
+    "q": "Welk product mag Meta van de rechter in Amsterdam niet meer aanbieden in Nederland?",
+    "options": [
+      "Een bril met camera",
+      "Een slimme deurbel",
+      "Een horloge met microfoon",
+      "Een robot voor kinderen"
+    ],
+    "correct": 0,
+    "explanation": "De rechtbank vindt voldoende aannemelijk dat de bril ook wordt gebruikt om anderen onopgemerkt op te nemen. Meta mag opnamen van mensen die in Nederland wonen ook niet meer gebruiken om AI modellen te trainen. Het is een voorlopige uitspraak in kort geding van 24 december. Meta gaat in beroep."
+  },
+  {
+    "q": "Welk deel van de vestigingen in het mkb kreeg volgens het CBS in een jaar tijd te maken met phishing?",
+    "options": [
+      "Ruim een tiende",
+      "Bijna de helft",
+      "Ongeveer een kwart",
+      "Bijna allemaal"
+    ],
+    "correct": 1,
+    "explanation": "Het CBS komt op bijna 49 procent, met de antwoorden van 3.996 vestigingen in Nederland. Het gaat om bedrijven met 2 tot 250 werkzame personen. Getroffen vestigingen hadden er gemiddeld 97 keer mee te maken. Het CBS noemt als maatregelen onder meer gedragscodes en training voor personeel."
+  },
+  {
+    "q": "Je wilt een schermafbeelding delen waar een rekeningnummer op staat. Hoe maak je dat nummer volgens SnapApp veilig onleesbaar?",
+    "options": [
+      "Met grove blokjes",
+      "Met sterke vervaging",
+      "Met een effen vlak",
+      "Met een kleurfilter"
+    ],
+    "correct": 2,
+    "explanation": "In een test van SnapApp las een klein programma kaartnummers achter blokjes terug bij 89 van de 90 afbeeldingen in PNG. Bij vervaging in PNG lukte dat bij alle 60. Bij JPEG lukte het minder vaak. Het programma kende wel het lettertype en de manier van afdekken. Maak het vlak iets langer dan de tekst en sla de afbeelding op als nieuw bestand."
+  }
+];questions.forEach(question=>{Object.freeze(question.options);Object.freeze(question)});Object.freeze(questions);
+let score=0,answered=0;const letters=['A','B','C','D'];
+function render(){const root=document.getElementById('quiz');root.innerHTML='';score=0;answered=0;update();questions.forEach((q,i)=>{const card=document.createElement('article');card.className='card';card.id='q'+i;card.innerHTML='<div class="number">Vraag '+(i+1)+' van '+questions.length+'</div><div class="question">'+q.q+'</div><div class="options">'+q.options.map((o,j)=>'<button class="option" id="q'+i+'o'+j+'" onclick="answer('+i+','+j+')"><span class="letter">'+letters[j]+'</span><span>'+o+'</span></button>').join('')+'</div><div class="feedback" aria-live="polite" id="fb'+i+'"></div>';root.appendChild(card)})}
+function answer(i,j){const q=questions[i],card=document.getElementById('q'+i);if(card.dataset.done)return;card.dataset.done='1';answered++;const ok=j===q.correct;if(ok)score++;q.options.forEach((_,k)=>{const el=document.getElementById('q'+i+'o'+k);el.classList.add('disabled');el.disabled=true;if(k===q.correct)el.classList.add('correct');if(k===j&&!ok)el.classList.add('wrong')});card.classList.add(ok?'good':'bad');const fb=document.getElementById('fb'+i);fb.className='feedback show '+(ok?'good':'bad');fb.textContent=(ok?'✓ Goed! ':'✗ Fout. ')+q.explanation;update();if(answered===questions.length)setTimeout(showResults,500)}
+function update(){document.getElementById('score').textContent=score;document.getElementById('answered').textContent=answered;document.querySelector('[role=progressbar]').setAttribute('aria-valuenow',answered);document.getElementById('progress').style.width=(answered/questions.length*100)+'%'}
+function showResults(){const r=document.getElementById('results');r.classList.add('show');document.getElementById('final').textContent=score+' / '+questions.length;document.getElementById('message').textContent=score===20?'Perfect, alle vragen goed!':score>=16?'Uitstekend, je bent goed op de hoogte.':score>=12?'Goed gedaan, veel onderwerpen zijn bekend.':'Lees de weekoverzichten nog eens terug en probeer opnieuw.';r.scrollIntoView({behavior:'smooth'})}
+function restartQuiz(){document.getElementById('results').classList.remove('show');render();scrollTo({top:0,behavior:'smooth'})}render();
+</script></body></html>
